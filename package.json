@@ -1,0 +1,53 @@
+{
+  "name": "@stricahq/cardano-identicon",
+  "version": "1.0.0",
+  "description": "Deterministic SVG identicons for Cardano addresses, stake addresses, stake pools and DReps",
+  "keywords": [
+    "cardano",
+    "identicon",
+    "avatar",
+    "svg",
+    "stake-pool",
+    "drep",
+    "strica"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StricaHQ/cardano-identicon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/StricaHQ/cardano-identicon/issues"
+  },
+  "homepage": "https://github.com/StricaHQ/cardano-identicon#readme",
+  "author": "Strica",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3"
+  }
+}
