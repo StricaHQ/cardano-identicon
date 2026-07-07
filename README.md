@@ -19,6 +19,10 @@ Each icon is a tile of concentric arcs. The arc angles, the colours, the number 
 
 Those are the bech32 prefixes from CIP-5 / CIP-129. Anything without a recognisable kind just gets a plain dot in the middle.
 
+<p align="center">
+  <img src="assets/sample.png" alt="A grid of Cardano identicons showing addresses, stake addresses, pools and DReps in light and dark themes" width="100%">
+</p>
+
 ## Install
 
 ```sh
