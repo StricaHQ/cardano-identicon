@@ -86,6 +86,20 @@ The same SVG, encoded as a `data:image/svg+xml` URI.
 
 One caveat worth stating plainly: an identicon is a visual aid, not a security check. The hash behind it is 32-bit and not cryptographic, so don't rely on it to tell two addresses apart.
 
+## Performance
+
+No canvas, no rasterization — it just decodes the input, hashes it, and builds an SVG string. That's all synchronous, so you can generate icons on the fly instead of caching them.
+
+We ran it over 5,000 different bech32 inputs (a mix of addresses, stake addresses, pools and DReps) and timed the full `identicon()` call:
+
+| Call                       | Throughput     | Per icon |
+| -------------------------- | -------------- | -------- |
+| `identicon` (light / dark) | ~137,000 / sec | ~7 µs    |
+| `identicon` (auto theme)   | ~94,000 / sec  | ~11 µs   |
+| `identiconDataUri` (light) | ~92,000 / sec  | ~11 µs   |
+
+That's on an Apple M1 Pro (16 GB) running Node v24.13.0, single-threaded. `auto` is a bit slower since it has to emit both palettes and a small stylesheet. Different hardware will give different numbers, but it works out to roughly 100k icons a second from a single core.
+
 ## Development
 
 ```sh
